@@ -11,33 +11,20 @@ Outputs
   results/metrics/split_summary.csv
 Run: .venv/bin/python src/clean_data.py
 """
+import sys
 from pathlib import Path
 import duckdb, pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
-SEED = 670
-N_PER_MONTH = 33_333
-SPLIT = {"2026-01": "train", "2026-02": "train", "2026-03": "train", "2026-04": "train", "2026-05": "train",
-         "2026-06": "train", "2026-07": "val", "2026-08": "test", "2026-09": "test"}
-# Ordered rules; a row is attributed to the FIRST rule it fails, so counts are sequential.
-RULES = [
-    ("R01_tips_missing_or_negative", "tips is null or tips < 0"),
-    ("R02_pickup_dropoff_missing_or_dropoff_before_pickup", "pickup_datetime is null or dropoff_datetime is null or dropoff_datetime < pickup_datetime"),
-    ("R03_trip_miles_missing_or_le0", "trip_miles is null or trip_miles <= 0"),
-    ("R04_trip_time_missing_or_le0", "trip_time is null or trip_time <= 0"),
-    ("R05_base_fare_missing_or_le0", "base_passenger_fare is null or base_passenger_fare <= 0"),
-    ("R06_driver_pay_missing_or_negative", "driver_pay is null or driver_pay < 0"),
-    ("R07_location_id_missing_or_outside_1_265", "PULocationID is null or DOLocationID is null or PULocationID not between 1 and 265 or DOLocationID not between 1 and 265"),
-    ("R08_pickup_not_in_file_month", "strftime(pickup_datetime, '%Y-%m') <> '{m}'"),
-    ("R09_company_missing", "hvfhs_license_num is null"),
-]
-case = "case " + " ".join(f"when ({c}) then {i+1}" for i, (_, c) in enumerate(RULES)) + " else 0 end"
+sys.path.insert(0, str(ROOT / "src"))
+from cleaning_rules import SEED, N_PER_MONTH, SPLIT, RULES, fail_case
+
 con = duckdb.connect(); con.execute("pragma threads=8")
 log, parts = [], []
 for p in sorted((ROOT / "data/raw").glob("fhvhv_tripdata_*.parquet")):
     m = p.stem[-7:]
     con.execute(f"""create or replace table base as
-      select '{m}:' || file_row_number as row_id, file_row_number, *, {case.format(m=m)} as fail_rule
+      select '{m}:' || file_row_number as row_id, *, {fail_case(repr(m))} as fail_rule
       from read_parquet('{p}', file_row_number=true)""".replace("{m}", m))
     n0 = con.execute("select count(*) from base").fetchall()[0][0]
     cur = n0

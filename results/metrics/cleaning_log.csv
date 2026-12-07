@@ -28,7 +28,7 @@ month,rule,before,removed,after
 2026-03,R07_location_id_missing_or_outside_1_265,22047566,0,22047566
 2026-03,R08_pickup_not_in_file_month,22047566,0,22047566
 2026-03,R09_company_missing,22047566,0,22047566
-2026-03,R10_exact_duplicate_record,22047566,0,22047566
+2026-03,R10_exact_duplicate_record,22047566,1,22047565
 2026-04,R01_tips_missing_or_negative,20995953,0,20995953
 2026-04,R02_pickup_dropoff_missing_or_dropoff_before_pickup,20995953,0,20995953
 2026-04,R03_trip_miles_missing_or_le0,20995953,1857,20994096
@@ -88,4 +88,4 @@ month,rule,before,removed,after
 2026-09,R07_location_id_missing_or_outside_1_265,20969350,0,20969350
 2026-09,R08_pickup_not_in_file_month,20969350,0,20969350
 2026-09,R09_company_missing,20969350,0,20969350
-2026-09,R10_exact_duplicate_record,20969350,0,20969350
+2026-09,R10_exact_duplicate_record,20969350,1,20969349

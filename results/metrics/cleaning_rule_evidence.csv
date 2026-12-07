@@ -1,0 +1,11 @@
+rule,condition,raw_violations_independent,removed_sequential,decision
+R01_tips_missing_or_negative,tips is null or tips < 0,0,0,删除(标签无法确定)
+R02_pickup_dropoff_missing_or_dropoff_before_pickup,pickup_datetime is null or dropoff_datetime is null or dropoff_datetime < pickup_datetime,2,2,删除(时间倒流)
+R03_trip_miles_missing_or_le0,trip_miles is null or trip_miles <= 0,23391,23391,删除(无里程)
+R04_trip_time_missing_or_le0,trip_time is null or trip_time <= 0,4085,0,删除;全部被 R03 先覆盖
+R05_base_fare_missing_or_le0,base_passenger_fare is null or base_passenger_fare <= 0,194127,192787,删除(车费无效;1 月最多)
+R06_driver_pay_missing_or_negative,driver_pay is null or driver_pay < 0,100,29,删除(收入为负)
+R07_location_id_missing_or_outside_1_265,PULocationID is null or DOLocationID is null or PULocationID not between 1 and 265 or DOLocationID not between 1 and 265,0,0,删除(无越界;264/265 保留)
+R08_pickup_not_in_file_month,"strftime(pickup_datetime, '%Y-%m') <> file month",0,0,删除(0 行违规)
+R09_company_missing,hvfhs_license_num is null,0,0,删除(0 行违规)
+R10_exact_duplicate_record,all 25 raw columns equal among valid rows (keep first),2,2,去重(共 2 行重复:03 月 1 条、09 月 1 条)
