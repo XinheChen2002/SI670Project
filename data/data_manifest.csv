@@ -1,0 +1,10 @@
+file,month,source_url,size_bytes,sha256,n_rows,n_cols,n_row_groups,downloaded_date
+fhvhv_tripdata_2026-01.parquet,2026-01,https://d37ci6vzurychx.cloudfront.net/trip-data/fhvhv_tripdata_2026-01.parquet,505868728,d7cdc852912fd7864166448a93cb40d7d6b09f136057b10ae31e9bb53d59c6f2,20940373,25,20,2026-12-07
+fhvhv_tripdata_2026-02.parquet,2026-02,https://d37ci6vzurychx.cloudfront.net/trip-data/fhvhv_tripdata_2026-02.parquet,476780037,7f3c6737ed9a65884c9867ac2b8e05e358e56b42ecaf6d43f8009d40a9fce5c2,19875686,25,19,2026-12-07
+fhvhv_tripdata_2026-03.parquet,2026-03,https://d37ci6vzurychx.cloudfront.net/trip-data/fhvhv_tripdata_2026-03.parquet,532615621,0f63d67cb9253b5a818cc4a1b2ddaf3a79955a6bf31c7577c53ff97fa040a262,22058358,25,22,2026-12-07
+fhvhv_tripdata_2026-04.parquet,2026-04,https://d37ci6vzurychx.cloudfront.net/trip-data/fhvhv_tripdata_2026-04.parquet,509865567,15525aea9f82d55b885c6053414054e63f4c9abb3cdc44d78120a77d3aecc92b,20995953,25,21,2026-12-07
+fhvhv_tripdata_2026-05.parquet,2026-05,https://d37ci6vzurychx.cloudfront.net/trip-data/fhvhv_tripdata_2026-05.parquet,537576484,e2b633a5be2280da537b4138f5bcb198eb04a6d3c2ef6bf7bd647f5b2c995287,22125744,25,22,2026-12-07
+fhvhv_tripdata_2026-06.parquet,2026-06,https://d37ci6vzurychx.cloudfront.net/trip-data/fhvhv_tripdata_2026-06.parquet,506800012,300f8dccfae9025383deeec3c1daecf6c16653615dbdcfec8d77a76804314f48,20775868,25,20,2026-12-07
+fhvhv_tripdata_2026-07.parquet,2026-07,https://d37ci6vzurychx.cloudfront.net/trip-data/fhvhv_tripdata_2026-07.parquet,511176663,8da280d9d23813aae02a6e1d1d1caa8b96eb5e8d38efcbc9a570faf1e418f5a8,20921249,25,20,2026-12-07
+fhvhv_tripdata_2026-08.parquet,2026-08,https://d37ci6vzurychx.cloudfront.net/trip-data/fhvhv_tripdata_2026-08.parquet,502392134,0015770b14420035b9c7708091b765eb59d70f25cd7d663d2462194208a198f6,20493480,25,20,2026-12-07
+fhvhv_tripdata_2026-09.parquet,2026-09,https://d37ci6vzurychx.cloudfront.net/trip-data/fhvhv_tripdata_2026-09.parquet,509720685,b146f2cff09b004395b0fb22cea74e2e2ea7932982969949d859a6d6d9064376,20987681,25,21,2026-12-07

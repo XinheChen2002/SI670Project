@@ -1,0 +1,7 @@
+.DS_Store
+data/raw/
+data/processed/
+results/predictions/
+__pycache__/
+.venv/
+*.ipynb_checkpoints
