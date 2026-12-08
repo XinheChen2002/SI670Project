@@ -1,0 +1,5 @@
+model,split,parameters,accuracy,precision,recall,f1,roc_auc
+random_forest,val,"{""class_weight"": ""balanced"", ""max_depth"": 22}",0.6394263942639427,0.28599831765695494,0.5823730924945499,0.3836094158674804,0.6660212277292088
+random_forest,test,"{""class_weight"": ""balanced"", ""max_depth"": 22}",0.6437614376143761,0.28235065187779723,0.5774434893346068,0.37925716824799394,0.6668510157644261
+hist_gradient_boosting,val,"{""class_weight"": ""balanced"", ""learning_rate"": 0.05, ""max_leaf_nodes"": 31}",0.6148261482614826,0.2806153846153846,0.6390532544378699,0.3899843208058156,0.6744693695509755
+hist_gradient_boosting,test,"{""class_weight"": ""balanced"", ""learning_rate"": 0.05, ""max_leaf_nodes"": 31}",0.6197161971619716,0.27980577174736554,0.6466889525628781,0.3906062208547666,0.6771764012417452
