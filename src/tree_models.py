@@ -1,4 +1,10 @@
-"""Train and compare Member 3's tree models. AI-assisted utility code (OpenAI Codex)."""
+"""Train and compare Member 3's tree models.
+AI assistance (OpenAI Codex):
+- evaluate(): drafted the code that computes classification metrics.
+- train_grid(): drafted the hyperparameter search, validation-based model
+  selection, and held-out test evaluation code.
+- plot_comparison(): drafted the F1 and ROC-AUC comparison plot.
+"""
 
 import json
 
